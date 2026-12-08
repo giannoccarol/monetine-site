@@ -6,15 +6,16 @@ lang: en
 
 # Monetine Privacy Policy
 
-Last updated: 20 October 2026
+Last updated: 8 December 2026
 
 Monetine is an Android app for keeping track of spending, income and net worth. It is developed by Lorenzo Giannoccaro ("we"). This page explains which data the app uses, where it goes and how you control it.
 
 ## In short
 
-- Your data stays on your phone. Monetine has no servers of its own, does not ask you to create an account and sends nothing to us.
+- Your data stays on your phone. Monetine does not ask you to create an account, and your transactions, accounts and balances are never sent to us.
 - There are no ads, no usage statistics, no analytics and no tracking tools.
-- If you connect an artificial intelligence (AI) provider, Monetine sends it the text you dictate or type and a summary of your finances, only when you use an AI feature. You choose the provider and use your own key.
+- If you connect an artificial intelligence (AI) provider, Monetine sends it the text you dictate or type, the photos you attach and a summary of your finances, only when you use an AI feature. You choose the provider and use your own key.
+- If you report an AI reply, we receive only that reply, the reason you pick and your note.
 - Speech recognition is Android's system service.
 - If Android backup is on, a copy of the data goes to your Google account.
 
@@ -31,31 +32,56 @@ We have no access to any of this data.
 
 ## What goes to the AI provider, and when
 
-AI features are optional. Until you set up a provider in the app settings, Monetine sends nothing to anyone. You can always enter and browse your data by hand.
+AI features are optional. Until you set up a provider in Settings → "AI provider and API key", Monetine sends nothing to anyone, and with the "Use AI" switch off it never does. You can always enter and browse your data by hand.
+
+Before the first data reaches a provider, Monetine shows which provider, model and address will receive it and what is sent, and asks for your consent. Without it nothing is sent. You can withdraw it on the provider's page in the settings ("Withdraw"); it is asked again if you change the address of a custom endpoint, or if what the app sends changes.
 
 You pick the provider from the list (for example Anthropic, OpenAI, Google Gemini, Mistral or OpenRouter) or enter your own endpoint, such as a model running on your computer. Monetine connects directly to the provider with your key: the data does not pass through us.
 
 **Chat and dictation.** When you send a message to the assistant, typed or dictated, Monetine sends:
 
 - your message and the earlier messages of the same conversation, including the assistant's proposals;
-- a summary of your data, needed to answer: categories, accounts with bank and latest balance, the last 40 transactions (date, amount, title, category, merchant, account), totals per category for the last six months, recurring expenses, how much you can still spend this month, prices of repeat purchases over the last year, and loans (name, lender, amounts, rates, instalments).
+- a summary of your data, needed to answer: the phone's country, the app language, the currency and today's date, categories, accounts with bank and latest balance, the last 40 transactions (date, amount, title, category, merchant, account), totals per category for the last six months, recurring expenses, how much you can still spend this month, prices of repeat purchases over the last year, meal vouchers (balance, value and expiry date of the vouchers, monthly use and top-up), and loans (name, lender, amounts, rates, instalments).
 
-The provider test in the settings sends the same data with a sample sentence.
+**Photos.** In the chat you can attach photos, such as receipts or payment screenshots, up to four per message, from the camera or the gallery. Monetine sends them with that message only, and does not send them again later in the conversation. Before sending a photo, the app:
 
-**Analysis in Statistics.** Only when you ask for it, Monetine sends totals per category month by month, recurring expenses, prices of repeat purchases and the list of categories.
+- shrinks it so that its longest side is at most 1,600 pixels;
+- saves it again as JPEG, removing all metadata: location, date taken, phone model and any other EXIF data.
+
+The picture itself is sent as it is: if the receipt shows a name, a tax code or the last digits of a card, the provider sees them too. To leave them out, crop or cover them before attaching the photo.
+
+Monetine does not keep your photos. A photo stays in the phone's memory while the conversation is open and is gone when you confirm, start a new conversation or Android closes the app. A photo taken with the camera is deleted from the app's storage as soon as it has been read. What the AI reads becomes the proposed transaction: merchant, date, total and, in the note, the lines of the receipt.
+
+The provider test in the settings sends only a sample sentence and the list of default categories, never your data.
+
+**Analysis in Statistics.** Only when you ask for it, Monetine sends monthly income and expense totals, totals per category month by month, recurring expenses, prices of repeat purchases and the list of categories.
 
 **Importing a bank statement.** If a provider is set up:
 
-- for the rows the app's own rules cannot classify, it sends the description (up to 140 characters), counterparty, amount, type and the category written in the file, to get a suggested category and title;
-- if the app does not recognise the file's columns, it sends the first 20 rows (each cell cut to 40 characters) so the model can work out the layout. These rows may include the header the bank puts at the top of the file, such as account holder and IBAN.
+- for the rows the app's own rules cannot classify, it sends the description (up to 140 characters), counterparty (up to 80), amount, type and the category written in the file (up to 60), to get a suggested category and title;
+- if the app does not recognise the file's columns, it sends the first 20 rows (each cell cut to 40 characters) so the model can work out the layout.
 
-**Technical data.** As with any internet connection, the provider sees your phone's IP address. Monetine identifies itself as "Monetine/version (Android)". With OpenRouter it also sends the app's name; with OpenCode, a random code for each conversation.
+Before sending them, Monetine hides IBANs, card numbers and Italian tax codes. In the rows the bank puts above the table, it also hides the values next to each label, such as account holder and account number. A name written on its own, without a label, could still be sent.
+
+**Technical data.** As with any internet connection, the provider sees your phone's IP address. Monetine identifies itself as "Monetine/version (Android)". With OpenRouter it also sends the app's name and the address of its website; with OpenCode, a random code for each conversation.
 
 **What the provider does with it.** Retention, use and location of the data depend on the terms of the provider you chose, with whom you have a direct relationship. Some providers, especially on free plans, may keep messages or use them to improve their models. Some are based outside the European Union, for example in the United States or China. Read the provider's privacy policy before connecting it. With a local model, the data stays on your network.
 
-**Encryption.** The providers in the list use encrypted connections (HTTPS). For a custom endpoint, the address you type applies: with `http://` traffic is not encrypted, so use it only on your home network.
+**Encryption.** Monetine sends data only over encrypted connections (HTTPS). The only exception is a custom endpoint on your local network, such as a model running on your computer: for local addresses (localhost, 127.x.x.x, 192.168.x.x, 10.x.x.x, 172.16–31.x.x, 169.254.x.x, .local names, and the IPv6 addresses ::1 and fc00::/7) the app also accepts `http://`, which is not encrypted but stays on your local network. Any other address must use `https://`.
 
 **AI-generated content.** The assistant's replies and proposals are generated by an AI model and may contain mistakes. No operation proposed by the assistant is saved without your confirmation, unless you turn off confirmation in the settings; deleting accounts and transactions always asks for confirmation.
+
+## Reporting an AI reply
+
+If a reply or a tip from the AI is offensive, wrong or risky, you can report it without leaving the app: long-press the reply in the chat and choose "Report reply", or tap "Report" on the AI tips in Statistics. The report sheet says what will be sent, and nothing leaves the phone until you tap "Send".
+
+A report contains only:
+
+- the reported text as you see it, up to 8,000 characters. It may include figures from your data that the AI quoted, such as amounts, shops or account names;
+- the reason you chose: offensive, wrong, risky advice or other;
+- your note, if you write one, up to 1,000 characters.
+
+It contains no AI key, accounts, transactions, provider, model or phone identifiers. Reports reach a small service of ours that runs on Cloudflare (Cloudflare, Inc., which hosts it for us) and are kept there for 365 days, then deleted automatically. Our service does not store your IP address; Cloudflare handles it to deliver the request, under its own privacy policy. We use reports only to find and fix wrong or inappropriate AI replies. To have a report deleted earlier, write to lorenzo.giannoccaro998@gmail.com saying roughly when you sent it and what it said.
 
 ## Speech recognition
 
@@ -76,17 +102,19 @@ To dictate, Monetine uses Android's system speech recognition service, the one s
 ## Permissions
 
 - **Microphone:** to dictate. Asked the first time you tap the microphone.
+- **Camera and photos:** no permission. Photos are chosen with Android's photo picker, which gives the app only the photos you pick; to take a photo, Monetine opens your camera app.
 - **Notifications:** only for the evening reminder, when you turn it on.
-- **Internet:** only to reach the AI provider you set up.
+- **Internet:** only to reach the AI provider you set up, and to send the reports you choose to send.
+- **Nearby devices** (Android 17 and later): only if you connect Monetine to an AI server on your own network, such as Ollama on your computer. Android asks for it before the first connection; it is not used for anything else.
 - **Run at startup and vibration:** to reschedule the reminder after a restart, and for haptic feedback.
 
 ## How long data is kept, and how to delete it
 
-Data stays on your phone until you delete it. You can delete single transactions, accounts and loans, undo an import, or erase everything by uninstalling the app or with "Clear storage" in Android settings. The Google Drive backup follows Android backup rules. For data already sent to an AI provider, contact the provider.
+Data stays on your phone until you delete it. You can delete single transactions, accounts and loans, undo an import, or erase everything by uninstalling the app or with "Clear storage" in Android settings. The Google Drive backup follows Android backup rules. For data already sent to an AI provider, contact the provider. Reports of AI replies are kept for 365 days on our service, then deleted; you can ask us to delete one earlier.
 
 ## Your rights
 
-The EU General Data Protection Regulation (GDPR) gives you the right to access, correct and erase your data, to restrict or object to its processing, and to receive it in a machine-readable format (portability). Since we do not hold your data, you exercise most of these rights directly in the app: you can view, edit, export and delete everything. For data sent to an AI provider, write to the provider.
+The EU General Data Protection Regulation (GDPR) gives you the right to access, correct and erase your data, to restrict or object to its processing, and to receive it in a machine-readable format (portability). Apart from the AI replies you report, we do not hold your data, so you exercise most of these rights directly in the app: you can view, edit, export and delete everything. For data sent to an AI provider, write to the provider; for a report you sent us, write to us.
 
 For any question about this policy, write to lorenzo.giannoccaro998@gmail.com. If you live in the EU, you can also lodge a complaint with your data protection authority; in Italy, the Garante per la protezione dei dati personali (www.garanteprivacy.it).
 

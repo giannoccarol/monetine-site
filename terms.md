@@ -6,7 +6,7 @@ lang: en
 
 # Monetine Terms of Use
 
-Last updated: 20 October 2026
+Last updated: 8 December 2026
 
 These terms apply to the Monetine app, developed by Lorenzo Giannoccaro ("we"). By using the app you accept them. How the app handles data is explained in the [Privacy Policy](privacy).
 
@@ -32,6 +32,8 @@ When you use the AI features, you are interacting with an AI model, not a person
 - Check every proposal before confirming it. With confirmation on (the default), nothing is saved until you confirm. Deleting accounts and transactions always asks for confirmation.
 - Every transaction can be edited or deleted afterwards.
 - You are responsible for the data you save.
+
+If an AI reply or tip is inappropriate, wrong or risky, you can report it in the app: long-press the reply in the chat, or tap "Report" on the AI tips in Statistics.
 
 ## 4. Your AI provider and its costs
 

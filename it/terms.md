@@ -6,7 +6,7 @@ lang: it
 
 # Termini d'uso di Monetine
 
-Ultimo aggiornamento: 20 ottobre 2026
+Ultimo aggiornamento: 8 dicembre 2026
 
 Questi termini valgono per l'app Monetine, sviluppata da Lorenzo Giannoccaro ("noi"). Usando l'app li accetti. Come l'app tratta i dati è spiegato nell'[informativa sulla privacy](privacy).
 
@@ -32,6 +32,8 @@ Quando usi le funzioni AI stai parlando con un modello di intelligenza artificia
 - Controlla ogni proposta prima di confermarla. Con la conferma attiva (l'impostazione di partenza) non si salva nulla finché non confermi. L'eliminazione di conti e movimenti chiede sempre conferma.
 - Ogni movimento si può modificare o eliminare anche dopo.
 - Dei dati che salvi sei responsabile tu.
+
+Se una risposta o un consiglio dell'AI è inappropriato, sbagliato o rischioso, puoi segnalarlo nell'app: tieni premuta la risposta in chat, oppure tocca "Segnala" nei Consigli dell'AI in Statistiche.
 
 ## 4. Il tuo provider AI e i suoi costi
 
