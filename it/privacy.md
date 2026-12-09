@@ -6,15 +6,16 @@ lang: it
 
 # Informativa sulla privacy di Monetine
 
-Ultimo aggiornamento: 8 dicembre 2026
+Ultimo aggiornamento: 9 dicembre 2026
 
 Monetine è un'app Android per tenere i conti di spese, entrate e patrimonio. La sviluppa Lorenzo Giannoccaro ("noi"). Questa pagina spiega quali dati usa l'app, dove finiscono e come controllarli.
 
 ## In breve
 
 - I tuoi dati restano sul telefono. Monetine non chiede di creare un account, e movimenti, conti e saldi non ci vengono mai inviati.
-- Non ci sono pubblicità, statistiche d'uso, analytics o strumenti di tracciamento.
+- Non ci sono pubblicità, analytics o strumenti di tracciamento nostri. Se scegli Gemini Nano sul telefono, Google ML Kit, che lo fa girare, manda a Google dati tecnici di diagnostica (mai i tuoi testi, le foto o le risposte).
 - Se colleghi un provider di intelligenza artificiale, Monetine gli invia il testo che detti o scrivi, le foto che alleghi e un riassunto dei tuoi conti, solo quando usi una funzione AI. Il provider lo scegli tu, con la tua chiave.
+- Sui telefoni compatibili puoi usare invece Gemini Nano, un modello che gira sul telefono: quello che detti, scrivi o fotografi non va da nessuna parte per essere elaborato.
 - Se segnali una risposta dell'AI, a noi arrivano solo quella risposta, il motivo che scegli e la tua nota.
 - Il riconoscimento vocale è quello di sistema di Android.
 - Se il backup di Android è attivo, una copia dei dati va nel tuo account Google.
@@ -71,6 +72,15 @@ Prima di inviarli, Monetine nasconde IBAN, numeri di carta e codici fiscali. Nel
 
 **Contenuti generati dall'AI.** Le risposte e le proposte dell'assistente sono generate da un modello di intelligenza artificiale e possono contenere errori. Nessuna operazione dell'assistente viene salvata senza la tua conferma, salvo che tu disattivi "Conferma prima di salvare"; eliminazioni di conti e movimenti chiedono sempre conferma.
 
+## Gemini Nano sul telefono
+
+Su alcuni telefoni recenti (per esempio Pixel 9 e successivi, Galaxy S25 e successivi e alcuni modelli Xiaomi, OnePlus e OPPO) puoi scegliere come AI "Gemini Nano", nelle impostazioni o nella guida al primo avvio. Gemini Nano è un modello di Google che gira sul telefono, attraverso il servizio AICore di Android. Con lui Monetine registra spese ed entrate, anche dalle foto degli scontrini; domande sui dati, grafici, consigli dell'AI e import con l'AI chiedono un provider con la chiave.
+
+- **Cosa viene elaborato, e dove.** Il testo che detti o scrivi, le foto che alleghi, la data di oggi, la valuta, il paese del telefono e le tue categorie li elabora il modello sul telefono. Non parte niente verso un provider AI o verso di noi, quindi Monetine non chiede il consenso descritto sopra.
+- **Il modello.** Lo scarica Android da Google la prima volta, attraverso AICore, e lo tiene aggiornato; Monetine chiede soltanto ad Android di scaricarlo.
+- **La diagnostica di Google ML Kit.** Monetine parla con il modello attraverso Google ML Kit, una libreria di Google. ML Kit manda a Google dati di diagnostica e di utilizzo: informazioni sul dispositivo (produttore, modello, versione di Android), sull'app (nome del pacchetto e versione), un identificativo per ogni installazione che non serve a identificare te o il telefono, dati sulle prestazioni come i tempi di risposta, la dimensione delle richieste e delle risposte, le lingue configurate, codici di errore e tipi di evento (per esempio l'avvio e il download del modello). Secondo Google non comprendono il contenuto dei tuoi messaggi, delle foto o delle risposte, viaggiano su connessioni cifrate e non vengono passati a terzi. Google descrive questi dati su https://developers.google.com/ml-kit/android-data-disclosure. Noi non li riceviamo.
+- **Quando.** ML Kit non parte quando apri Monetine. Parte quando apri la scelta dell'AI, nella guida al primo avvio ("Collega l'AI") o nelle impostazioni ("Provider e API key"), perché Monetine chiede ad Android se il telefono supporta Gemini Nano, per mostrarlo per primo; e mentre usi Gemini Nano. Quindi può mandare questa diagnostica anche se poi scegli un altro provider. Se inserisci le spese a mano e non apri mai quella scelta, ML Kit non manda niente.
+
 ## Segnalare una risposta dell'AI
 
 Se una risposta o un consiglio dell'AI è offensivo, sbagliato o rischioso, puoi segnalarlo senza uscire dall'app: tieni premuta la risposta in chat e scegli "Segnala risposta", oppure tocca "Segnala" nei Consigli dell'AI in Statistiche. Il foglio della segnalazione dice cosa parte, e niente lascia il telefono finché non tocchi "Invia".
@@ -104,17 +114,18 @@ Per dettare, Monetine usa il servizio di riconoscimento vocale di sistema di And
 - **Microfono:** per dettare. Lo chiediamo la prima volta che premi il microfono.
 - **Fotocamera e foto:** nessun permesso. Le foto si scelgono con il selettore di foto di Android, che dà all'app solo quelle che scegli; per scattarne una, Monetine apre l'app della fotocamera.
 - **Notifiche:** solo per il promemoria serale, quando lo attivi.
-- **Internet:** solo per collegarsi al provider AI che hai configurato e per inviare le segnalazioni che scegli di mandare.
+- **Internet:** solo per collegarsi al provider AI che hai configurato, per inviare le segnalazioni che scegli di mandare e, se usi Gemini Nano, per la diagnostica di Google ML Kit e il download del modello.
+- **Stato della rete e AICore:** aggiunti da Google ML Kit, usati solo con Gemini Nano: per sapere se il telefono è in linea e per raggiungere il modello sul telefono.
 - **Dispositivi nelle vicinanze** (da Android 17): solo se colleghi Monetine a un server AI della tua rete, come Ollama sul tuo computer. Android lo chiede prima del primo collegamento; non serve ad altro.
 - **Avvio del telefono e vibrazione:** per riprogrammare il promemoria dopo un riavvio e per il feedback aptico.
 
 ## Quanto restano i dati e come cancellarli
 
-I dati restano sul telefono finché non li cancelli. Puoi eliminare singoli movimenti, conti e finanziamenti, annullare un import, o cancellare tutto disinstallando l'app o con "Cancella dati" nelle impostazioni di Android. Il backup su Google Drive segue le regole del backup di Android. Per i dati già inviati a un provider AI, rivolgiti al provider. Le segnalazioni delle risposte dell'AI restano 365 giorni sul nostro servizio, poi si cancellano; puoi chiederci di cancellarne una prima.
+I dati restano sul telefono finché non li cancelli. Puoi eliminare singoli movimenti, conti e finanziamenti, annullare un import, o cancellare tutto disinstallando l'app o con "Cancella dati" nelle impostazioni di Android. Il backup su Google Drive segue le regole del backup di Android. Per i dati già inviati a un provider AI, rivolgiti al provider; per la diagnostica di Google ML Kit vale l'informativa di Google. Le segnalazioni delle risposte dell'AI restano 365 giorni sul nostro servizio, poi si cancellano; puoi chiederci di cancellarne una prima.
 
 ## I tuoi diritti
 
-Il Regolamento europeo sulla protezione dei dati (GDPR) ti dà il diritto di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti e riceverli in un formato leggibile (portabilità). A parte le risposte dell'AI che ci segnali, noi non conserviamo i tuoi dati, quindi la maggior parte di questi diritti la eserciti direttamente nell'app: puoi vedere, modificare, esportare ed eliminare tutto. Per i dati inviati a un provider AI, scrivi al provider; per una segnalazione che ci hai mandato, scrivi a noi.
+Il Regolamento europeo sulla protezione dei dati (GDPR) ti dà il diritto di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, opporti e riceverli in un formato leggibile (portabilità). A parte le risposte dell'AI che ci segnali, noi non conserviamo i tuoi dati, quindi la maggior parte di questi diritti la eserciti direttamente nell'app: puoi vedere, modificare, esportare ed eliminare tutto. Per i dati inviati a un provider AI, scrivi al provider; per la diagnostica di Google ML Kit, a Google; per una segnalazione che ci hai mandato, scrivi a noi.
 
 Per qualsiasi domanda su questa informativa scrivi a lorenzo.giannoccaro998@gmail.com. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).
 

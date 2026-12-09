@@ -6,7 +6,7 @@ lang: it
 
 # Termini d'uso di Monetine
 
-Ultimo aggiornamento: 8 dicembre 2026
+Ultimo aggiornamento: 9 dicembre 2026
 
 Questi termini valgono per l'app Monetine, sviluppata da Lorenzo Giannoccaro ("noi"). Usando l'app li accetti. Come l'app tratta i dati è spiegato nell'[informativa sulla privacy](privacy).
 
@@ -38,6 +38,8 @@ Se una risposta o un consiglio dell'AI è inappropriato, sbagliato o rischioso, 
 ## 4. Il tuo provider AI e i suoi costi
 
 Per usare le funzioni AI colleghi un provider a tua scelta con la tua chiave, o un tuo endpoint.
+
+Sui telefoni compatibili puoi usare anche Gemini Nano, un modello di Google che gira sul telefono: non costa niente e non chiede una chiave, ma registra solo spese ed entrate, Android può metterlo in pausa per un po' per risparmiare batteria, e il suo uso segue i termini di Google per AICore e ML Kit.
 
 - Il rapporto con il provider è diretto e regolato dai suoi termini e dalla sua informativa, compresi eventuali limiti di età. Noi non ne facciamo parte.
 - **I costi del provider sono a tuo carico.** Di solito i provider fanno pagare in base all'uso. Ogni messaggio, analisi e import fa una o più richieste; conversazioni lunghe e import grandi costano di più. Non controlliamo, non incassiamo e non rimborsiamo questi costi. Imposta un limite di spesa presso il provider.

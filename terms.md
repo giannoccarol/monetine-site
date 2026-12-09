@@ -6,7 +6,7 @@ lang: en
 
 # Monetine Terms of Use
 
-Last updated: 8 December 2026
+Last updated: 9 December 2026
 
 These terms apply to the Monetine app, developed by Lorenzo Giannoccaro ("we"). By using the app you accept them. How the app handles data is explained in the [Privacy Policy](privacy).
 
@@ -38,6 +38,8 @@ If an AI reply or tip is inappropriate, wrong or risky, you can report it in the
 ## 4. Your AI provider and its costs
 
 To use the AI features you connect a provider of your choice with your own key, or your own endpoint.
+
+On supported phones you can also use Gemini Nano, a Google model that runs on the phone: it costs nothing and needs no key, but it only records expenses and income, Android may pause it for a while to save battery, and its use is subject to Google's terms for AICore and ML Kit.
 
 - Your relationship with the provider is direct and governed by its terms and privacy policy, including any age requirements. We are not a party to it.
 - **The provider's costs are yours.** Providers usually charge by usage. Every message, analysis and import makes one or more requests; long conversations and large imports cost more. We do not control, receive or refund these charges. Set a spending limit with your provider.
